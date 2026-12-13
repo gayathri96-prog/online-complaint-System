@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Complaint System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">OC</span><div><h1>Online Complaint System</h1><p>We listen. We resolve.</p></div></div>
+    <nav><a href="#home">Home</a><a href="#submit">Submit Complaint</a><a href="#track">Track Complaint</a><a href="#admin">Admin</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR VOICE MATTERS</span>
+        <h2>Report an issue.<br><em>Make a difference.</em></h2>
+        <p>Submit your complaint online and follow its status easily. Our simple system helps keep every concern organized.</p>
+        <a class="primary-btn" href="#submit">Register a Complaint <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div><div class="art-card"><div class="check">✓</div><b>Complaint received</b><small>Your concern is important to us.</small><div class="progress"><i></i></div><small class="muted">Status: Submitted</small></div>
+        <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="totalCount">0</strong><span>Total complaints</span></div>
+      <div><strong id="pendingCount">0</strong><span>Pending</span></div>
+      <div><strong id="resolvedCount">0</strong><span>Resolved</span></div>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel" id="submit">
+        <div class="section-heading"><span class="number">01</span><div><h2>Submit a complaint</h2><p>Fill in the details below to register your issue.</p></div></div>
+        <form id="complaintForm">
+          <div class="form-row">
+            <label>Full name<input type="text" id="name" placeholder="Enter your name" required></label>
+            <label>Email address<input type="email" id="email" placeholder="name@example.com" required></label>
+          </div>
+          <div class="form-row">
+            <label>Phone number<input type="tel" id="phone" placeholder="10-digit phone number" pattern="[0-9]{10}" required></label>
+            <label>Complaint category<select id="category" required><option value="">Choose category</option><option>Water Supply</option><option>Electricity</option><option>Road & Transport</option><option>Sanitation</option><option>Public Safety</option><option>Other</option></select></label>
+          </div>
+          <label>Complaint subject<input type="text" id="subject" placeholder="Briefly describe the issue" required></label>
+          <label>Complaint details<textarea id="description" rows="4" placeholder="Explain your complaint..." required></textarea></label>
+          <button class="primary-btn" type="submit">Submit Complaint <span>→</span></button>
+          <p class="form-note">Demo project: information is stored only in this browser using local storage.</p>
+        </form>
+        <div id="successMessage" class="success-message" role="status" hidden></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel track-panel" id="track">
+          <div class="section-heading"><span class="number">02</span><div><h2>Track your complaint</h2><p>Enter your complaint ID to check progress.</p></div></div>
+          <form id="trackForm" class="track-form">
+            <label>Complaint ID<input id="trackId" type="text" placeholder="Example: OC1001" required></label>
+            <button class="secondary-btn" type="submit">Check Status</button>
+          </form>
+          <div id="trackResult" class="track-result" aria-live="polite"></div>
+        </section>
+        <section class="tip-card">
+          <div class="tip-icon">✦</div><h3>What happens next?</h3>
+          <ol><li>Your complaint gets a unique ID.</li><li>Keep the ID to track its status.</li><li>An admin can update the status.</li></ol>
+        </section>
+      </aside>
+    </section>
+
+    <section class="panel admin-panel" id="admin">
+      <div class="section-heading"><span class="number">03</span><div><h2>Admin dashboard</h2><p>View complaints and update their status (demo access).</p></div></div>
+      <div class="admin-tools"><input type="search" id="searchInput" placeholder="Search by ID, name or category..."><select id="statusFilter"><option value="All">All statuses</option><option>Submitted</option><option>In Progress</option><option>Resolved</option></select></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Complaint ID</th><th>Name</th><th>Category</th><th>Subject</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+          <tbody id="complaintTable"><tr class="empty-row"><td colspan="7">No complaints submitted yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer><b>Online Complaint System</b><span>Mini Project · HTML · CSS · JavaScript</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
